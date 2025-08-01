@@ -1,13 +1,52 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import React, { useState } from 'react';
+import { AppProvider } from '../context/AppContext';
+import DoctorList from '../components/DoctorList';
+import DoctorProfile from '../components/DoctorProfile';
+import SearchBar from '../components/SearchBar';
+import '../styles/main.css';
 
 const Index = () => {
+  const [currentView, setCurrentView] = useState('list');
+  const [selectedDoctor, setSelectedDoctor] = useState(null);
+
+  const handleDoctorSelect = (doctor) => {
+    setSelectedDoctor(doctor);
+    setCurrentView('profile');
+  };
+
+  const handleBackToList = () => {
+    setCurrentView('list');
+    setSelectedDoctor(null);
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <AppProvider>
+      <div style={{ minHeight: '100vh' }}>
+        {currentView === 'list' ? (
+          <>
+            <header className="header">
+              <div className="container">
+                <h1>HealthCare Appointments</h1>
+                <p>Book appointments with qualified doctors</p>
+              </div>
+            </header>
+
+            <SearchBar />
+
+            <main>
+              <div className="container">
+                <DoctorList onDoctorSelect={handleDoctorSelect} />
+              </div>
+            </main>
+          </>
+        ) : (
+          <DoctorProfile
+            doctor={selectedDoctor}
+            onBack={handleBackToList}
+          />
+        )}
       </div>
-    </div>
+    </AppProvider>
   );
 };
 
