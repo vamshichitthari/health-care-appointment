@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAppContext } from '../context/AppContext';
+import { useAppContext } from '../context/AppContext.jsx';
 
 const BookingForm = ({ doctor, selectedTimeSlot, onBack, onComplete }) => {
   const { addAppointment } = useAppContext();

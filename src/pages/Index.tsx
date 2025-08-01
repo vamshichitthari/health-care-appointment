@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { AppProvider } from '../context/AppContext';
-import DoctorList from '../components/DoctorList';
-import DoctorProfile from '../components/DoctorProfile';
-import SearchBar from '../components/SearchBar';
+import { AppProvider } from '../context/AppContext.jsx';
+import DoctorList from '../components/DoctorList.jsx';
+import DoctorProfile from '../components/DoctorProfile.jsx';
+import SearchBar from '../components/SearchBar.jsx';
 import '../styles/main.css';
 
 const Index = () => {

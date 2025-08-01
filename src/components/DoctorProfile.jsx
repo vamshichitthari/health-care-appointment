@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useAppContext } from '../context/AppContext';
-import BookingForm from './BookingForm';
+import { useAppContext } from '../context/AppContext.jsx';
+import BookingForm from './BookingForm.jsx';
 
 const DoctorProfile = ({ doctor, onBack }) => {
   const [selectedTimeSlot, setSelectedTimeSlot] = useState('');
